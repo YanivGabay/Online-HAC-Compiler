@@ -1,12 +1,12 @@
 # GCC Online Compiler Frontend
 
-A modern web interface for GCC 8.5.0-22 compiler, built with Vite and Mantine UI.
+A modern web interface for the HAC online compiler, built with Vite and Mantine UI.
 
 ## Features
 
 - Online code editing and compilation
 - Real-time compiler output
-- Support for GCC 8.5.0-22 as its the latest working compiler on Haddasah academic college servers
+- GCC/G++ targets compatible with HAC servers (exact version provided by backend/ compiler service)
 - Modern, responsive interface using Mantine UI components
 
 ## Tech Stack
@@ -20,7 +20,7 @@ A modern web interface for GCC 8.5.0-22 compiler, built with Vite and Mantine UI
 1. Clone the repository:
 
 ```bash
-git clone [your-repo-url]
+git clone https://github.com/YanivGabay/Online-HAC-Compiler.git
 ```
 
 2. Install dependencies:
@@ -45,6 +45,12 @@ This project uses:
 - Mantine UI components for the interface
 - TypeScript for type safety
 - Monaco Editor for the code editor
+
+## Configuration
+- The app uses `VITE_BACKEND_URL` if provided; otherwise it falls back to the current host on port `3001`.
+
+## Support
+Buy me pizza: `https://www.buymeacoffee.com/yanivga`
 
 ## Contributing
 

@@ -10,7 +10,12 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
 app.use(cors());
-app.use(json());
+app.use(json({ limit: '100kb' }));
+
+// simple healthcheck
+app.get('/health', (_req, res) => {
+  res.json({ status: 'ok' });
+});
 
 app.use('/compile', limiter);
 

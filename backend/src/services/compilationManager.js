@@ -8,6 +8,7 @@ class CompilationManager {
     this.compilationQueue = [];
     this.maxConcurrent = 5;
     this.runningCompilations = new Set();
+    this.statusTtlMs = 2 * 60 * 1000; // keep statuses for 2 minutes after finish
   }
 
   createRequest(code, compiler, stdin) {
@@ -88,6 +89,8 @@ class CompilationManager {
         endTime: Date.now(),
         result
       });
+      // schedule cleanup
+      setTimeout(() => this.activeCompilations.delete(request.requestId), this.statusTtlMs);
 
     } catch (error) {
       console.error('Compilation error:', error);
@@ -97,6 +100,8 @@ class CompilationManager {
         endTime: Date.now(),
         error: error.message
       });
+      // schedule cleanup
+      setTimeout(() => this.activeCompilations.delete(request.requestId), this.statusTtlMs);
     }
   }
 

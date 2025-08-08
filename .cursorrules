@@ -1,0 +1,39 @@
+# Cursor Rules for Online HAC Compiler
+
+## General
+- Prefer small, incremental edits; keep unrelated changes out of the same PR.
+- Branches: `dev-v2` for active development, `main` for production.
+- Use TypeScript types and explicit return types for public functions.
+- Avoid introducing new runtime dependencies unless necessary.
+
+## Code Style
+- Follow the existing formatting; do not reformat large files.
+- Use descriptive names; avoid abbreviations.
+- Prefer early returns and shallow nesting.
+- Add concise comments only where non-obvious.
+
+## Backend (Node/Express)
+- Validate inputs and set body size limits for new endpoints.
+- Set `app.set('trust proxy', 1)` when behind proxies.
+- Keep CORS strict via env allowlist.
+- Ensure consistent JSON shapes: `{ success, error? }`.
+- Provide `/health` and `/ready` where applicable.
+
+## Compiler Service
+- Do not run untrusted code as root; favor sandboxing and resource limits.
+- Enforce timeouts and buffer caps for execution and I/O.
+- Clean temp artifacts and terminate process groups on timeout.
+
+## Frontend
+- Centralize API URLs in `frontend/src/config.ts`.
+- Derive display values (e.g., compiler version) from API instead of hardcoding.
+- Persist small user state (e.g., last code) in `localStorage`.
+
+## Docker & Deploy
+- Pin base images to LTS where possible.
+- Add healthchecks and resource limits in compose for new services.
+- In GitHub Actions, pin third-party actions; avoid destructive global prune.
+
+## Testing & CI
+- Add smoke tests for critical flows when adding features.
+- Validate build for frontend and backend before merging.

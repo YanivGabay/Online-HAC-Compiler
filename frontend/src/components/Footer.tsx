@@ -37,13 +37,13 @@ export function Footer() {
           </Button>
           <Button
             component="a"
-            href="https://github.com/sponsors/your-actual-username"
+            href="https://www.buymeacoffee.com/yanivga"
             target="_blank"
             leftSection={<IconHeart size={16} style={{ color: theme.colors.red[6] }} />}
             variant="light"
             color="red"
           >
-            Support Us
+            Buy me Pizza
           </Button>
         </Group>
       </Group>
